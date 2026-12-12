@@ -1,0 +1,4202 @@
+{
+  "version": 4,
+  "meal_period": "dinner",
+  "as_of": "2026-12-12",
+  "items": [
+    "ポテト(g)",
+    "オリジナルチキン",
+    "骨なしオリジナルチキン",
+    "生姜香る温辛チキン",
+    "クリスピー",
+    "ナゲット（5ピース）",
+    "クレイジーディップチキン（4ピース）",
+    "ポテトS",
+    "ポテトL",
+    "BOXポテト",
+    "ビスケット",
+    "コールスローS",
+    "コールスローM",
+    "チョコパイ",
+    "チキンクリームポットパイ",
+    "オリジナルチキンバーガー",
+    "オリジナルチキンレッドホットバーガー",
+    "オリジナルチキンチーズバーガー",
+    "オリジナルチキンてりやきバーガー",
+    "プレミアバーガー",
+    "プレミアチーズバーガー",
+    "和風チキンカツバーガー",
+    "ガリマヨ厚切りベーコンチキンバーガー",
+    "マッケンチーズチキンバーガー",
+    "てりやきツイスター",
+    "ペッパーマヨツイスター",
+    "ドリンクS",
+    "ドリンクM",
+    "ドリンクL",
+    "ホットコーヒー",
+    "挽きたてリッチコーヒー",
+    "リプトンホットティー",
+    "キッズグッズ",
+    "ドゥーム特典（ソース・シーズニング・シール）"
+  ],
+  "item_prices": {
+    "ポテト(g)": null,
+    "オリジナルチキン": 330,
+    "骨なしオリジナルチキン": 350,
+    "生姜香る温辛チキン": 350,
+    "クリスピー": 290,
+    "ナゲット（5ピース）": 480,
+    "クレイジーディップチキン（4ピース）": 390,
+    "ポテトS": 290,
+    "ポテトL": 490,
+    "BOXポテト": 990,
+    "ビスケット": 290,
+    "コールスローS": 290,
+    "コールスローM": 390,
+    "チョコパイ": 290,
+    "チキンクリームポットパイ": 490,
+    "オリジナルチキンバーガー": 490,
+    "オリジナルチキンレッドホットバーガー": 540,
+    "オリジナルチキンチーズバーガー": 540,
+    "オリジナルチキンてりやきバーガー": 540,
+    "プレミアバーガー": 750,
+    "プレミアチーズバーガー": 790,
+    "和風チキンカツバーガー": 490,
+    "ガリマヨ厚切りベーコンチキンバーガー": 620,
+    "マッケンチーズチキンバーガー": 650,
+    "てりやきツイスター": 390,
+    "ペッパーマヨツイスター": 390,
+    "ドリンクS": 270,
+    "ドリンクM": 290,
+    "ドリンクL": 340,
+    "ホットコーヒー": 290,
+    "挽きたてリッチコーヒー": 290,
+    "リプトンホットティー": 290,
+    "キッズグッズ": null,
+    "ドゥーム特典（ソース・シーズニング・シール）": null
+  },
+  "item_categories": {
+    "オリジナルチキン": "チキン",
+    "骨なしオリジナルチキン": "チキン",
+    "生姜香る温辛チキン": "チキン",
+    "クリスピー": "チキン",
+    "ナゲット（5ピース）": "チキン",
+    "クレイジーディップチキン（4ピース）": "チキン",
+    "ポテトS": "サイド",
+    "ポテトL": "サイド",
+    "BOXポテト": "サイド",
+    "ビスケット": "サイド",
+    "コールスローS": "サイド",
+    "コールスローM": "サイド",
+    "チョコパイ": "サイド",
+    "チキンクリームポットパイ": "サイド",
+    "オリジナルチキンバーガー": "バーガー",
+    "オリジナルチキンレッドホットバーガー": "バーガー",
+    "オリジナルチキンチーズバーガー": "バーガー",
+    "オリジナルチキンてりやきバーガー": "バーガー",
+    "プレミアバーガー": "バーガー",
+    "プレミアチーズバーガー": "バーガー",
+    "和風チキンカツバーガー": "バーガー",
+    "ガリマヨ厚切りベーコンチキンバーガー": "バーガー",
+    "マッケンチーズチキンバーガー": "バーガー",
+    "てりやきツイスター": "ツイスター",
+    "ペッパーマヨツイスター": "ツイスター",
+    "ドリンクS": "ドリンク",
+    "ドリンクM": "ドリンク",
+    "ドリンクL": "ドリンク",
+    "ホットコーヒー": "ドリンク",
+    "挽きたてリッチコーヒー": "ドリンク",
+    "リプトンホットティー": "ドリンク",
+    "キッズグッズ": "その他",
+    "ドゥーム特典（ソース・シーズニング・シール）": "その他"
+  },
+  "item_quantities": {
+    "ポテト(g)": 1,
+    "オリジナルチキン": 1,
+    "骨なしオリジナルチキン": 1,
+    "生姜香る温辛チキン": 1,
+    "クリスピー": 1,
+    "ナゲット（5ピース）": 1,
+    "クレイジーディップチキン（4ピース）": 1,
+    "ポテトS": 80,
+    "ポテトL": 160,
+    "BOXポテト": 400,
+    "ビスケット": 1,
+    "コールスローS": 1,
+    "コールスローM": 1,
+    "チョコパイ": 1,
+    "チキンクリームポットパイ": 1,
+    "オリジナルチキンバーガー": 1,
+    "オリジナルチキンレッドホットバーガー": 1,
+    "オリジナルチキンチーズバーガー": 1,
+    "オリジナルチキンてりやきバーガー": 1,
+    "プレミアバーガー": 1,
+    "プレミアチーズバーガー": 1,
+    "和風チキンカツバーガー": 1,
+    "ガリマヨ厚切りベーコンチキンバーガー": 1,
+    "マッケンチーズチキンバーガー": 1,
+    "てりやきツイスター": 1,
+    "ペッパーマヨツイスター": 1,
+    "ドリンクS": 1,
+    "ドリンクM": 1,
+    "ドリンクL": 1,
+    "ホットコーヒー": 1,
+    "挽きたてリッチコーヒー": 1,
+    "リプトンホットティー": 1,
+    "キッズグッズ": 1,
+    "ドゥーム特典（ソース・シーズニング・シール）": 1
+  },
+  "item_parents": {
+    "ポテトS": "ポテト(g)",
+    "ポテトL": "ポテト(g)",
+    "BOXポテト": "ポテト(g)"
+  },
+  "disabled_items": [],
+  "hierarchy_seeded": true,
+  "item_order_seeded": true,
+  "folder_order_seeded": true,
+  "folders": [
+    {
+      "path": [
+        "チキン単品"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "生姜香る温辛チキン"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "クレイジーディップチキン（4ピース）"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "サイド単品"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "チキンクリームポットパイ"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "ツイスター単品"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "クリスピー半額"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンレッドホットバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンチーズバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンてりやきバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "プレミアバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "プレミアチーズバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "和風チキンカツバーガー"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "ツイスター"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "ツイスター",
+        "てりやきツイスター"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "ツイスター",
+        "ペッパーマヨツイスター"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "セットメニュー",
+        "チキンセット"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "トクトクパック"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "バーレル"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "フライングクリスマス"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キャンペーン",
+        "ドゥーム バーレル"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "パック・バーレル限定"
+      ],
+      "disabled": false
+    },
+    {
+      "path": [
+        "キッズメニュー"
+      ],
+      "disabled": false
+    }
+  ],
+  "menus": [
+    {
+      "id": "menu-1",
+      "name": "オリジナルチキン単品",
+      "base_price": 330,
+      "limit": -1,
+      "path": [
+        "チキン単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-2",
+      "name": "骨なしオリジナルチキン単品",
+      "base_price": 350,
+      "limit": -1,
+      "path": [
+        "チキン単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "骨なしオリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-3",
+      "name": "生姜香る温辛チキン単品",
+      "base_price": 350,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "生姜香る温辛チキン"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "生姜香る温辛チキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-4",
+      "name": "クリスピー単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "チキン単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-5",
+      "name": "ナゲット（5ピース）単品",
+      "base_price": 480,
+      "limit": -1,
+      "path": [
+        "チキン単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ナゲット（5ピース）",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-6",
+      "name": "クレイジーディップチキン（4ピース）単品",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "クレイジーディップチキン（4ピース）"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "クレイジーディップチキン（4ピース）",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-7",
+      "name": "ビスケット単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "サイド単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-8",
+      "name": "コールスローS単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "サイド単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-9",
+      "name": "コールスローM単品",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "サイド単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "コールスローM",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-10",
+      "name": "チョコパイ単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "サイド単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-11",
+      "name": "チキンクリームポットパイ単品",
+      "base_price": 490,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "チキンクリームポットパイ"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "チキンクリームポットパイ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-12",
+      "name": "オリジナルチキンバーガー単品",
+      "base_price": 490,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-13",
+      "name": "オリジナルチキンレッドホットバーガー単品",
+      "base_price": 540,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンレッドホットバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-14",
+      "name": "オリジナルチキンチーズバーガー単品",
+      "base_price": 540,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンチーズバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-15",
+      "name": "オリジナルチキンてりやきバーガー単品",
+      "base_price": 540,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンてりやきバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-16",
+      "name": "プレミアバーガー単品",
+      "base_price": 750,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "プレミアバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-17",
+      "name": "プレミアチーズバーガー単品",
+      "base_price": 790,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "プレミアチーズバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-18",
+      "name": "和風チキンカツバーガー単品",
+      "base_price": 490,
+      "limit": -1,
+      "path": [
+        "バーガー単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "和風チキンカツバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-19",
+      "name": "ガリマヨ厚切りベーコンチキンバーガー単品",
+      "base_price": 620,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ガリマヨ厚切りベーコンチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-20",
+      "name": "マッケンチーズチキンバーガー単品",
+      "base_price": 650,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "マッケンチーズチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-21",
+      "name": "てりやきツイスター単品",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "ツイスター単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "てりやきツイスター",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-22",
+      "name": "ペッパーマヨツイスター単品",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "ツイスター単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ペッパーマヨツイスター",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-23",
+      "name": "ドリンクS単品",
+      "base_price": 270,
+      "limit": -1,
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクS",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-24",
+      "name": "ドリンクM単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-25",
+      "name": "ドリンクL単品",
+      "base_price": 340,
+      "limit": -1,
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクL",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-26",
+      "name": "ホットコーヒー単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-27",
+      "name": "挽きたてリッチコーヒー単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-28",
+      "name": "リプトンホットティー単品",
+      "base_price": 290,
+      "limit": -1,
+      "path": [
+        "ドリンク単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-29",
+      "name": "ポテト単品",
+      "base_price": 0,
+      "limit": -1,
+      "path": [
+        "サイド単品"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 290,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 490,
+              "quantity": 160
+            },
+            {
+              "name": "BOXポテト",
+              "price_delta": 990,
+              "quantity": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-30",
+      "name": "クリスピー1ピース半額",
+      "kind": "set",
+      "base_price": 140,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "クリスピー半額"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "promotion": true,
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-31",
+      "name": "オリジナルチキンバーガーセット",
+      "kind": "set",
+      "base_price": 890,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-32",
+      "name": "オリジナルチキンバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1190,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-33",
+      "name": "オリジナルチキンレッドホットバーガーセット",
+      "kind": "set",
+      "base_price": 940,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンレッドホットバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンレッドホットバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-34",
+      "name": "オリジナルチキンレッドホットバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1240,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンレッドホットバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンレッドホットバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-35",
+      "name": "オリジナルチキンチーズバーガーセット",
+      "kind": "set",
+      "base_price": 940,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンチーズバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンチーズバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-36",
+      "name": "オリジナルチキンチーズバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1240,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンチーズバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンチーズバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-37",
+      "name": "オリジナルチキンてりやきバーガーセット",
+      "kind": "set",
+      "base_price": 940,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンてりやきバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンてりやきバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-38",
+      "name": "オリジナルチキンてりやきバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1240,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "オリジナルチキンてりやきバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキンてりやきバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-39",
+      "name": "プレミアバーガーセット",
+      "kind": "set",
+      "base_price": 1150,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "プレミアバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "プレミアバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-40",
+      "name": "プレミアバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1450,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "プレミアバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "プレミアバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-41",
+      "name": "プレミアチーズバーガーセット",
+      "kind": "set",
+      "base_price": 1190,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "プレミアチーズバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "プレミアチーズバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-42",
+      "name": "プレミアチーズバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1490,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "プレミアチーズバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "プレミアチーズバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-43",
+      "name": "和風チキンカツバーガーセット",
+      "kind": "set",
+      "base_price": 890,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "和風チキンカツバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "和風チキンカツバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-44",
+      "name": "和風チキンカツバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1190,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "バーガー",
+        "和風チキンカツバーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "和風チキンカツバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-45",
+      "name": "てりやきツイスターセット",
+      "kind": "set",
+      "base_price": 790,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "ツイスター",
+        "てりやきツイスター"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "てりやきツイスター",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-46",
+      "name": "てりやきツイスターよくばりセット",
+      "kind": "set",
+      "base_price": 1090,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "ツイスター",
+        "てりやきツイスター"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "てりやきツイスター",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-47",
+      "name": "ペッパーマヨツイスターセット",
+      "kind": "set",
+      "base_price": 790,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "ツイスター",
+        "ペッパーマヨツイスター"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ペッパーマヨツイスター",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-48",
+      "name": "ペッパーマヨツイスターよくばりセット",
+      "kind": "set",
+      "base_price": 1090,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "ツイスター",
+        "ペッパーマヨツイスター"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ペッパーマヨツイスター",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-49",
+      "name": "オリジナルチキン2ピースセット",
+      "kind": "set",
+      "base_price": 1020,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "チキンセット"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-50",
+      "name": "オリジナルチキン3ピースよくばりセット",
+      "kind": "set",
+      "base_price": 1320,
+      "limit": -1,
+      "path": [
+        "セットメニュー",
+        "チキンセット"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 3,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-51",
+      "name": "ガリマヨ厚切りベーコンチキンバーガーセット",
+      "kind": "set",
+      "base_price": 1030,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ガリマヨ厚切りベーコンチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-52",
+      "name": "ガリマヨ厚切りベーコンチキンバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1330,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ガリマヨ厚切りベーコンチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-53",
+      "name": "マッケンチーズチキンバーガーセット",
+      "kind": "set",
+      "base_price": 1060,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "マッケンチーズチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-54",
+      "name": "マッケンチーズチキンバーガーよくばりセット",
+      "kind": "set",
+      "base_price": 1360,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "背徳バーガー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "マッケンチーズチキンバーガー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-55",
+      "name": "チキンクリームポットパイセット",
+      "kind": "set",
+      "base_price": 950,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "チキンクリームポットパイ"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "チキンクリームポットパイ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-56",
+      "name": "チキンクリームポットパイよくばりセット",
+      "kind": "set",
+      "base_price": 1250,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "チキンクリームポットパイ"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "チキンクリームポットパイ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-57",
+      "name": "トクトク4ピースパック",
+      "kind": "set",
+      "base_price": 1590,
+      "limit": -1,
+      "path": [
+        "トクトクパック"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 4,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-58",
+      "name": "トクトク6ピースパック",
+      "kind": "set",
+      "base_price": 2390,
+      "limit": -1,
+      "path": [
+        "トクトクパック"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 6,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 3,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-59",
+      "name": "トクトク8ピースパック",
+      "kind": "set",
+      "base_price": 2990,
+      "limit": -1,
+      "path": [
+        "トクトクパック"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 8,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 4,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-60",
+      "name": "オリジナルチキン10ピースバーレル",
+      "kind": "set",
+      "base_price": 3300,
+      "limit": -1,
+      "path": [
+        "バーレル"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 10,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-61",
+      "name": "生姜香る温辛チキン4ピースパック",
+      "kind": "set",
+      "base_price": 1240,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "生姜香る温辛チキン"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 4,
+          "options": [
+            {
+              "name": "生姜香る温辛チキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-62",
+      "name": "生姜香る温辛チキン食べくらべセット",
+      "kind": "set",
+      "base_price": 1070,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "生姜香る温辛チキン"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "生姜香る温辛チキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクM",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 50,
+              "quantity": 1
+            },
+            {
+              "name": "ホットコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "挽きたてリッチコーヒー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "リプトンホットティー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-63",
+      "name": "生姜香る温辛チキン食べくらべ4ピースパック",
+      "kind": "set",
+      "base_price": 1630,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "生姜香る温辛チキン"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "生姜香る温辛チキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-64",
+      "name": "生姜香る温辛チキン食べくらべ6ピースパック",
+      "kind": "set",
+      "base_price": 2590,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "生姜香る温辛チキン"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 3,
+          "options": [
+            {
+              "name": "生姜香る温辛チキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 3,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-65",
+      "name": "フライングクリスマスセット",
+      "kind": "set",
+      "base_price": 1370,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "フライングクリスマス"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ナゲット（5ピース）",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-66",
+      "name": "フライングクリスマスシェアパック",
+      "kind": "set",
+      "base_price": 2470,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "フライングクリスマス"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 4,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "ナゲット（5ピース）",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトL",
+              "price_delta": 0,
+              "quantity": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-67",
+      "name": "フライングクリスマスバーレル10ピース",
+      "kind": "set",
+      "base_price": 3730,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "フライングクリスマス"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 10,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 5,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-68",
+      "name": "フライングクリスマスバーレル12ピース",
+      "kind": "set",
+      "base_price": 4380,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "フライングクリスマス"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 12,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 6,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            },
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "コールスローM",
+              "price_delta": 100,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-69",
+      "name": "ドゥーム バーレル",
+      "kind": "set",
+      "base_price": 1650,
+      "limit": -1,
+      "path": [
+        "キャンペーン",
+        "ドゥーム バーレル"
+      ],
+      "disabled": false,
+      "attributes": [
+        "パック・バーレル"
+      ],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドゥーム特典（ソース・シーズニング・シール）",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-70",
+      "name": "ポテト2個",
+      "kind": "set",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "パック・バーレル限定"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [
+        "パック・バーレル"
+      ],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-71",
+      "name": "チョコパイ2個",
+      "kind": "set",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "パック・バーレル限定"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [
+        "パック・バーレル"
+      ],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "チョコパイ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-72",
+      "name": "クリスピー2個",
+      "kind": "set",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "パック・バーレル限定"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [
+        "パック・バーレル"
+      ],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "クリスピー",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-73",
+      "name": "ビスケット2個",
+      "kind": "set",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "パック・バーレル限定"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [
+        "パック・バーレル"
+      ],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "ビスケット",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-74",
+      "name": "コールスローS2個",
+      "kind": "set",
+      "base_price": 390,
+      "limit": -1,
+      "path": [
+        "パック・バーレル限定"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [
+        "パック・バーレル"
+      ],
+      "groups": [
+        {
+          "choose_count": 2,
+          "options": [
+            {
+              "name": "コールスローS",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-75",
+      "name": "キッズオリジナルチキンセット",
+      "kind": "set",
+      "base_price": 590,
+      "limit": -1,
+      "path": [
+        "キッズメニュー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "オリジナルチキン",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクM",
+              "price_delta": 20,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 70,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "キッズグッズ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-76",
+      "name": "キッズナゲットセット",
+      "kind": "set",
+      "base_price": 590,
+      "limit": -1,
+      "path": [
+        "キッズメニュー"
+      ],
+      "disabled": false,
+      "attributes": [],
+      "requires_any_attributes": [],
+      "groups": [
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ナゲット（5ピース）",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ポテトS",
+              "price_delta": 0,
+              "quantity": 80
+            },
+            {
+              "name": "ポテトL",
+              "price_delta": 200,
+              "quantity": 160
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "ドリンクS",
+              "price_delta": 0,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクM",
+              "price_delta": 20,
+              "quantity": 1
+            },
+            {
+              "name": "ドリンクL",
+              "price_delta": 70,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "choose_count": 1,
+          "options": [
+            {
+              "name": "キッズグッズ",
+              "price_delta": 0,
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ export const MAX_GENERATED_VARIANTS = 100000
 
 const PATH_SEPARATOR = '\u001f'
 const POTATO_VECTOR = 'ポテト(g)'
-const POTATO_QUANTITIES = { ポテトS: 80, ポテトL: 160, BOXポテト: 400 }
+export const POTATO_QUANTITIES = { ポテトS: 80, ポテトL: 160, BOXポテト: 400 }
 export const POTATO_VECTOR_NAME = POTATO_VECTOR
 export const POTATO_OPTION_NAMES = Object.keys(POTATO_QUANTITIES)
 const PREFERRED_ITEM_ORDER = [
@@ -127,7 +127,7 @@ function inferItemPrices(menus, items) {
       price += option.price_delta * group.choose_count
       itemName = option.name
     }
-    if (itemName && quantity === 1 && items.includes(itemName) && Number.isInteger(price) && (prices[itemName] === undefined || price < prices[itemName])) {
+    if (menu.kind !== 'set' && itemName && quantity === 1 && items.includes(itemName) && Number.isInteger(price) && (prices[itemName] === undefined || price < prices[itemName])) {
       prices[itemName] = price
     }
   })
@@ -255,12 +255,18 @@ export function validateCatalog(input) {
       assert(Array.isArray(group.options) && group.options.length > 0, '選択肢が空のグループがあります')
       assert(Number.isInteger(group.choose_count) && group.choose_count >= 0 && group.choose_count <= MAX_INPUT_COUNT, '選択個数が不正です')
       group.options.forEach(option => {
+        assert(option.name?.trim(), `「${menu.name}」の選択肢に単品名を入力してください`)
         assert(knownItems.has(normalizeItemName(option.name)) || POTATO_OPTION_NAMES.includes(option.name), `未登録の単品ベクトルです: ${option.name}`)
         assert(Number.isInteger(option.price_delta), '価格差が不正です')
         assert(Number.isInteger(option.quantity) && option.quantity > 0 && option.quantity <= MAX_TARGET_QUANTITY, '単品数量が不正です')
       })
-      variants *= combinationsWithReplacement(group.options.length, group.choose_count).length
-      assert(variants <= MAX_GENERATED_VARIANTS, '生成するベクトル数が上限を超えています')
+      // Count combinations before allocating them, even for large user-entered groups.
+      let combinations = 1
+      for (let i = 1; i <= group.choose_count; i++) {
+        combinations = combinations * (group.options.length + i - 1) / i
+        assert(variants * combinations <= MAX_GENERATED_VARIANTS, `「${menu.name}」の組み合わせが多すぎます。選ぶ点数や候補を減らしてください。`)
+      }
+      variants *= combinations
     })
   })
   return catalog
@@ -287,8 +293,7 @@ function expandGroup(group, catalog) {
     let price = 0
     indexes.forEach(index => {
       const option = options[index]
-      const reference = resolveItemReference(catalog, option.name)
-      items[reference.name] = (items[reference.name] || 0) + reference.quantity
+      items[option.name] = (items[option.name] || 0) + 1
       price += option.price_delta
     })
     return { items, price }
@@ -310,7 +315,9 @@ function expandMenu(menu, catalog) {
     name: menu.name,
     path: menu.path,
     price: variant.price,
-    items: variant.items,
+    // Keep the actual order separate from the quantities used by the solver.
+    orderItems: variant.items,
+    items: normalizeTarget(variant.items, catalog),
     limit: menu.limit,
     attributes: menu.attributes,
     requires_any_attributes: menu.requires_any_attributes,

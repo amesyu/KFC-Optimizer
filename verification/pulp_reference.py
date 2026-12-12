@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import json
 from itertools import combinations_with_replacement
+from math import ceil
 from pathlib import Path
 
 import pulp
 
-MAX_INPUT_COUNT = 100
 MAX_TARGET_QUANTITY = 1000
 POTATO_QUANTITIES = {"ポテトS": 80, "ポテトL": 160, "BOXポテト": 400}
 POTATO_VECTOR = "ポテト(g)"
@@ -41,11 +41,11 @@ def expand_catalog(catalog: dict) -> list[dict]:
         variants = [{"items": {}, "price": menu["base_price"]}]
         for group in menu["groups"]:
             group_variants = []
-            for indexes in combinations_with_replacement(range(len(group["options"])), group["choose_count"]):
+            options = [option for option in group["options"] if option["name"] not in disabled_items]
+            for choices in combinations_with_replacement(options, group["choose_count"]):
                 items = {}
                 price = 0
-                for index in indexes:
-                    option = group["options"][index]
+                for option in choices:
                     item_name = POTATO_VECTOR if option["name"] in POTATO_QUANTITIES else option["name"]
                     item_quantity = catalog.get("item_quantities", {}).get(option["name"], option.get("quantity", POTATO_QUANTITIES.get(option["name"], 1)))
                     items[item_name] = items.get(item_name, 0) + item_quantity
@@ -102,15 +102,20 @@ def solve(catalog: dict, target: dict[str, int], exact: bool = False) -> dict:
         quantity = pulp.lpSum(entry["items"].get(item_name, 0) * variables[index] for index, entry in enumerate(entries))
         problem += quantity == target.get(item_name, 0) if exact else quantity >= target.get(item_name, 0)
 
+    conditions = {}
     for entry_index, entry in enumerate(entries):
-        required = set(entry["requires_any_attributes"])
+        required = frozenset(entry["requires_any_attributes"])
         if not required:
             continue
-        providers = [
-            index for index, candidate in enumerate(entries)
-            if required.intersection(candidate["attributes"])
-        ]
-        problem += variables[entry_index] <= MAX_INPUT_COUNT * pulp.lpSum(variables[index] for index in providers)
+        if required not in conditions:
+            flag = pulp.LpVariable(f"eligible_{len(conditions)}", cat=pulp.LpBinary)
+            conditions[required] = flag
+            problem += flag <= pulp.lpSum(
+                variables[index] for index, candidate in enumerate(entries)
+                if required.intersection(candidate["attributes"])
+            )
+        max_count = max([1] + [ceil(target.get(name, 0) / count) for name, count in entry["items"].items()])
+        problem += variables[entry_index] <= max_count * conditions[required]
 
     status = problem.solve(pulp.PULP_CBC_CMD(msg=False))
     optimal = pulp.LpStatus[status] == "Optimal"
@@ -122,5 +127,7 @@ def solve(catalog: dict, target: dict[str, int], exact: bool = False) -> dict:
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
-    catalog = json.loads((root / "config/menu_catalog.json").read_text(encoding="utf-8"))
-    print(json.dumps(solve(catalog, {"オリジナルチキン": 1}), ensure_ascii=False))
+    for period in ("lunch", "dinner"):
+        catalog = json.loads((root / "config" / f"menu_catalog_{period}.json").read_text(encoding="utf-8"))
+        target = {"オリジナルチキンバーガー": 1, "ポテトS": 1, "ドリンクM": 1}
+        print(period, json.dumps(solve(catalog, target), ensure_ascii=False))

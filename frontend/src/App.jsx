@@ -1,43 +1,52 @@
 import React, { useState } from 'react'
-import { findPreset, loadCatalog, loadPresets, saveCatalog } from './catalogStore'
+import { initialPresetId, loadPresets, rememberPreset } from './catalogStore'
 import AdminCatalog from './components/AdminCatalog'
 import Optimizer from './components/Optimizer'
+import Icon from './components/Icon'
 
 export default function App() {
-  const [catalog, setCatalog] = useState(() => loadCatalog())
-  const [presets, setPresets] = useState(() => loadPresets())
-  const [activePresetId, setActivePresetId] = useState('current')
+  const [presets, setPresets] = useState(loadPresets)
+  const [activePresetId, setActivePresetId] = useState(() => initialPresetId(presets))
   const [tab, setTab] = useState('optimizer')
+  const active = presets.find(preset => preset.id === activePresetId) || presets[0]
+  const catalog = active.catalog
 
   function applyPreset(id) {
-    if (id === 'current') {
-      setActivePresetId(id)
-      return
-    }
-    const preset = findPreset(id)
-    if (!preset) return
-    const nextCatalog = saveCatalog(preset.catalog)
-    setCatalog(nextCatalog)
+    rememberPreset(id)
     setActivePresetId(id)
   }
 
-  function updateCatalog(nextCatalog) {
-    setCatalog(nextCatalog)
-    setActivePresetId('current')
+  function refreshPresets(id = active.id) {
+    const next = loadPresets()
+    setPresets(next)
+    applyPreset(next.some(preset => preset.id === id) ? id : next[0].id)
   }
 
-  function refreshPresets() {
-    setPresets(loadPresets())
+  function switchTab(next) {
+    setTab(next)
+    window.scrollTo(0, 0)
   }
 
-  return <div className="app">
+  return <>
     <header className="app-header">
-      <div className="brand"><p className="eyebrow">KFC / OFFLINE MENU PLANNER</p><h1>KFC Optimizer</h1></div>
-      <div className="header-tools">
-        <label className="preset-picker"><span>プリセット</span><select value={activePresetId} onChange={event => applyPreset(event.target.value)}><option value="current">現在のカタログ</option>{presets.map(preset => <option key={preset.id} value={preset.id}>{preset.name}{preset.builtIn ? '（標準）' : ''}</option>)}</select></label>
-        <nav><button className={tab === 'optimizer' ? 'active' : ''} onClick={() => setTab('optimizer')}>最適化</button><button className={tab === 'admin' ? 'active' : ''} onClick={() => setTab('admin')}>管理画面</button></nav>
+      <div className="container header-inner">
+        <h1 className="brand"><img src={import.meta.env.BASE_URL + 'bucket.svg'} alt="" /><span><b>KFC</b> Optimizer</span></h1>
+        <nav aria-label="画面切り替え">
+          <button aria-current={tab === 'optimizer' ? 'page' : undefined} onClick={() => switchTab('optimizer')}><Icon name="order" />メニュー</button>
+          <button aria-current={tab === 'admin' ? 'page' : undefined} onClick={() => switchTab('admin')}><Icon name="settings" />管理画面</button>
+        </nav>
+        <label className="preset-picker">
+          <Icon name="layers" size={18} />
+          <select aria-label="プリセット" value={active.id} onChange={event => applyPreset(event.target.value)}>
+            {presets.map(preset => <option key={preset.id} value={preset.id}>{preset.name}{preset.id === 'default-lunch' ? ' 10〜15時' : ''}</option>)}
+          </select>
+          <Icon name="down" size={16} />
+        </label>
       </div>
     </header>
-    <main>{tab === 'admin' ? <AdminCatalog catalog={catalog} presets={presets} onSaved={updateCatalog} onPresetsChanged={refreshPresets} /> : <Optimizer catalog={catalog} />}</main>
-  </div>
+    <main className="container">
+      <div hidden={tab !== 'optimizer'}><Optimizer catalog={catalog} active={tab === 'optimizer'} /></div>
+      <div hidden={tab !== 'admin'}><AdminCatalog catalog={catalog} presets={presets} active={active} onPresetsChanged={refreshPresets} /></div>
+    </main>
+  </>
 }
