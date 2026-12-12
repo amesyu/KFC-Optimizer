@@ -105,6 +105,7 @@ export function SetForm({ catalog, products, initial, adding, commit, duplicate,
   const [tags, setTags] = useState(initial.attributes.join(', '))
   const [requires, setRequires] = useState(initial.requires_any_attributes.join(', '))
   const paths = [...new Set([...catalog.folders.map(folder => folder.path[0]), menu.path[0], 'セットメニュー'])]
+  const knownTags = [...new Set(catalog.menus.filter(item => item.id !== menu.id).flatMap(item => item.attributes))]
   const change = patch => setMenu({ ...menu, ...patch })
   function addGroup(choice) {
     const group = { choose_count: 1, options: choice ? [newOption(), newOption()] : [newOption()] }
@@ -162,7 +163,8 @@ export function SetForm({ catalog, products, initial, adding, commit, duplicate,
         placeholder="制限なし" onChange={event => change({ limit: event.target.value })} /></label>
       <label>このセットのタグ<input value={tags} onChange={event => setTags(event.target.value)} placeholder="例）パック・バーレル" /></label>
       <label>同時購入が必要なタグ<input value={requires} onChange={event => setRequires(event.target.value)} /></label>
-      <p className="hint">複数のタグはカンマで区切ります。いずれかのタグを持つメニューと一緒に注文する場合だけ、このセットを使えます。</p>
+      <p className="hint">複数のタグはカンマで区切ります。いずれかのタグを持つメニューと一緒に注文する場合だけ、このセットを使えます。このセット自身のタグは同時購入の条件にできません。</p>
+      {knownTags.length > 0 && <p className="hint">登録済みのタグ：{knownTags.join('、')}</p>}
     </details>
   </Editor>
 }

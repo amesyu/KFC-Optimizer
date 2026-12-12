@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { saveCatalog } from '../catalogStore'
-import { isItemEnabled, isPathDisabled } from '../domain/catalog'
+import { editSlotOf, saveCatalog, savePreset } from '../catalogStore'
+import { CatalogError, formatProblems, inspectCatalog, isItemEnabled, isPathDisabled } from '../domain/catalog'
 import { isStandalone, newMenu, setEnabled } from '../domain/admin'
 import { menuItems } from './menuItems'
 import { ProductForm, SetForm } from './AdminForms'
@@ -40,6 +40,7 @@ export default function AdminCatalog({ catalog, presets, active, onPresetsChange
   const [panel, setPanel] = useState(null)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const [pending, setPending] = useState(null)
   const products = useMemo(() => menuItems(catalog, true), [catalog])
   const singles = useMemo(() => productRows(catalog, products), [catalog, products])
   const bundles = useMemo(() => setRows(catalog, products), [catalog, products])
@@ -66,15 +67,51 @@ export default function AdminCatalog({ catalog, presets, active, onPresetsChange
     setQuery('')
   }
 
-  function commit(change, message = '変更を保存しました') {
+  function finish(id, message) {
+    onPresetsChanged(id)
+    if (panel?.adding || panel?.type === 'settings') resetFilters()
+    show(null)
+    setPending(null)
+    setNotice(message)
+  }
+
+  // すべての変更はここを通る。異常データは保存せず、入力ミスの可能性がある内容は確認してから保存する。
+  // overwrite: 保存先の編集版を置き換えることを確認済み / confirmed: 警告を確認済み
+  function commit(change, message = '変更を保存しました', { overwrite = false, confirmed = false } = {}) {
     try {
-      onPresetsChanged(saveCatalog(change()))
-      if (panel?.adding || panel?.type === 'settings') resetFilters()
-      show(null)
-      setNotice(message)
+      const report = inspectCatalog(change())
+      if (report.errors.length) throw new CatalogError(report.errors)
+      if (!confirmed) {
+        // 文言ではなくキーで比べ、金額や件数が変わっただけの警告を再表示しない。
+        const known = new Set(inspectCatalog(catalog).warningKeys)
+        const added = report.warnings.filter((_, index) => !known.has(report.warningKeys[index]))
+        if (added.length && !window.confirm(`次の点を確認してください。\n\n${formatProblems(added)}\n\nこのまま保存しますか？`)) return
+      }
+      // 自分で保存したプリセットを編集しているときは、そのプリセットを更新する。
+      if (!overwrite && !active.builtIn && !active.local) {
+        return finish(savePreset(active.name, report.catalog, active.id).id, message)
+      }
+      // 標準版から編集を始めたとき、既存の編集版を黙って置き換えない。
+      const slot = editSlotOf(report.catalog)
+      const existing = presets.find(preset => preset.id === slot.id)
+      if (!overwrite && existing && active.id !== slot.id) {
+        setPending({ catalog: report.catalog, message, slot, existing })
+        return
+      }
+      finish(saveCatalog(report.catalog), message)
     } catch (exception) {
       setError(exception.message)
     }
+  }
+
+  function resolvePending(choice, presetName = '') {
+    const { catalog: next, message, slot } = pending
+    if (choice === 'open') return finish(slot.id, `「${slot.name}」を開きました。今回の変更は保存していません`)
+    if (choice === 'overwrite') return finish(saveCatalog(next), message)
+    const name = presetName.trim()
+    if (presets.some(preset => preset.name === name)) throw new Error('同じ名前のプリセットがあります。別の名前を入力してください。')
+    const saved = savePreset(name, next)
+    finish(saved.id, `「${saved.name}」として保存しました`)
   }
 
   function toggle(row) {
@@ -171,6 +208,44 @@ export default function AdminCatalog({ catalog, presets, active, onPresetsChange
           ? <ProductForm {...{ catalog, commit, error }} close={() => show(null)} product={panel.product} category={filter} />
           : <SetForm {...{ catalog, products, commit, duplicate, error }} close={() => show(null)} initial={panel.menu} adding={panel.adding} />}
     </AdminDialog>}
+    {pending && <AdminDialog key="save-target" title="保存先を選択" close={() => setPending(null)}>
+      <SaveTarget pending={pending} active={active} resolve={resolvePending} cancel={() => setPending(null)} />
+    </AdminDialog>}
+  </div>
+}
+
+function SaveTarget({ pending, active, resolve, cancel }) {
+  const [name, setName] = useState('')
+  const [error, setError] = useState('')
+  const { slot, existing } = pending
+
+  function run(choice, presetName) {
+    try {
+      resolve(choice, presetName)
+    } catch (exception) {
+      setError(exception.message)
+    }
+  }
+
+  return <div className="form-content choice-dialog">
+    <p>「{active.name}」を編集しました。保存先の「{slot.name}」には、以前の編集内容がすでに保存されています。</p>
+    {existing.broken && <p className="form-warning">既存の「{slot.name}」は読み込めない状態です。上書きしても以前のデータは端末内に退避されます。</p>}
+    <div className="choice-actions">
+      {!existing.broken && <button type="button" className="secondary" onClick={() => run('open')}>
+        「{slot.name}」を開く<small>今回の変更は保存せず、以前の編集内容に切り替えます</small>
+      </button>}
+      <form className="setting-row" onSubmit={event => { event.preventDefault(); run('new', name) }}>
+        <input aria-label="新しいプリセット名" placeholder="新しいプリセット名" value={name} onChange={event => setName(event.target.value)} />
+        <button className="secondary" disabled={!name.trim()}>新しいプリセットとして保存</button>
+      </form>
+      <button type="button" className="danger" onClick={() => {
+        if (window.confirm(`「${slot.name}」の以前の編集内容を、今回の内容で置き換えますか？`)) run('overwrite')
+      }}>
+        「{slot.name}」を上書き<small>以前の編集内容は置き換わります</small>
+      </button>
+    </div>
+    {error && <p className="form-error" role="alert">{error}</p>}
+    <footer><button type="button" className="secondary" onClick={cancel}>キャンセル</button></footer>
   </div>
 }
 

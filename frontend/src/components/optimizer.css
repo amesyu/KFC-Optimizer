@@ -79,6 +79,8 @@
 .photo img { width: 100%; height: inherit; object-fit: contain; transition: transform .2s; }
 .product-name { font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
 .product-price { display: flex; align-items: center; margin-top: auto; font-size: 20px; height: 36px; font-weight: 800; }
+.product-note { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.product-note.set-only { margin-left: 0; padding: 2px 8px; border-radius: 999px; background: #f6f5f4; }
 .add {
   position: absolute;
   right: var(--pad);

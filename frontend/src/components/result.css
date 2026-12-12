@@ -131,6 +131,14 @@ dialog.result-dialog {
   resize: none;
 }
 .result-actions button { min-height: 46px; font-size: 15px; padding-inline: 22px; }
+.result-warning {
+  margin: 0 var(--edge) 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff6e0;
+  color: #7a4b00;
+  font-size: 14px;
+}
 .result-failure { padding: 12px var(--edge) 28px; }
 .result-failure p { margin-top: 8px; color: var(--muted); }
 

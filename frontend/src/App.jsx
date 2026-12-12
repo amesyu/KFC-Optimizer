@@ -8,7 +8,9 @@ export default function App() {
   const [presets, setPresets] = useState(loadPresets)
   const [activePresetId, setActivePresetId] = useState(() => initialPresetId(presets))
   const [tab, setTab] = useState('optimizer')
-  const active = presets.find(preset => preset.id === activePresetId) || presets[0]
+  // 読み込めなかったプリセットは管理画面にだけ表示し、選択肢には出さない。
+  const usable = presets.filter(preset => !preset.broken)
+  const active = usable.find(preset => preset.id === activePresetId) || usable[0]
   const catalog = active.catalog
 
   function applyPreset(id) {
@@ -19,7 +21,7 @@ export default function App() {
   function refreshPresets(id = active.id) {
     const next = loadPresets()
     setPresets(next)
-    applyPreset(next.some(preset => preset.id === id) ? id : next[0].id)
+    applyPreset(next.some(preset => preset.id === id && !preset.broken) ? id : next[0].id)
   }
 
   function switchTab(next) {
@@ -38,7 +40,7 @@ export default function App() {
         <label className="preset-picker">
           <Icon name="layers" size={18} />
           <select aria-label="プリセット" value={active.id} onChange={event => applyPreset(event.target.value)}>
-            {presets.map(preset => <option key={preset.id} value={preset.id}>{preset.name}{preset.id === 'default-lunch' ? ' 10〜15時' : ''}</option>)}
+            {usable.map(preset => <option key={preset.id} value={preset.id}>{preset.name}{preset.id === 'default-lunch' ? ' 10〜15時' : ''}</option>)}
           </select>
           <Icon name="down" size={16} />
         </label>

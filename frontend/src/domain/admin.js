@@ -1,7 +1,8 @@
-import { POTATO_OPTION_NAMES, POTATO_QUANTITIES, POTATO_VECTOR_NAME } from './catalog.js'
+import { POTATO_OPTION_NAMES, POTATO_VECTOR_NAME } from './catalog.js'
 
 export function isStandalone(menu) {
   return menu.kind !== 'set' && menu.groups.length === 1 && menu.groups[0].choose_count === 1 &&
+    menu.groups[0].options.every(option => (option.quantity ?? 1) === 1) &&
     menu.limit === -1 && !menu.attributes.length && !menu.requires_any_attributes.length
 }
 
@@ -23,8 +24,9 @@ export function newMenu(path) {
   }
 }
 
+// quantity は1回選んだときに入る個数。ポテトのグラム換算は item_quantities で行う。
 export function newOption(name = '') {
-  return { name, quantity: POTATO_QUANTITIES[name] || 1, price_delta: 0 }
+  return { name, quantity: 1, price_delta: 0 }
 }
 
 export function saveMenu(catalog, menu) {
