@@ -44,6 +44,16 @@ function createModel(catalog, request, glpk) {
       bnds: { type: glpk.GLP_UP, lb: 0, ub: 0 },
     })
   })
+  // 注文上限は展開前のメニュー単位。サイズ違いなどの組み合わせを合計して上限以下にする。
+  const limited = new Map()
+  entries.forEach((entry, index) => {
+    if (entry.limit <= 0) return
+    if (!limited.has(entry.menuId)) limited.set(entry.menuId, { limit: entry.limit, vars: [] })
+    limited.get(entry.menuId).vars.push({ name: variables[index], coef: 1 })
+  })
+  ;[...limited.values()].forEach(({ limit, vars }, index) => {
+    if (vars.length > 1) subjectTo.push({ name: `limit_${index}`, vars, bnds: { type: glpk.GLP_UP, lb: 0, ub: limit } })
+  })
   const bounds = entries.map((entry, index) => ({
     name: variables[index],
     type: entry.limit === -1 ? glpk.GLP_LO : entry.limit === 0 ? glpk.GLP_FX : glpk.GLP_DB,
@@ -53,12 +63,39 @@ function createModel(catalog, request, glpk) {
   return { name: 'KFC_Menu_Optimization', objective, subjectTo, bounds, generals: variables, binaries: [...conditions.values()], entries }
 }
 
-export async function optimize(catalog, request) {
+export const TIME_LIMIT_SECONDS = 10
+
+function failure(status, message) {
+  return { status, message }
+}
+
+export async function optimize(catalog, request, { timeLimit = TIME_LIMIT_SECONDS } = {}) {
   const glpk = await GLPK()
   const model = createModel(catalog, request, glpk)
-  const solved = await glpk.solve(model, { msglev: glpk.GLP_MSG_OFF, presol: true, tmlim: 10 })
+  const started = Date.now()
+  const solved = await glpk.solve(model, { msglev: glpk.GLP_MSG_OFF, presol: true, tmlim: timeLimit })
+  const elapsed = (Date.now() - started) / 1000
   const status = solved.result.status
-  if (status !== glpk.GLP_OPT) return { status: status === glpk.GLP_UNDEF ? 'TIME_LIMIT' : 'NO_SOLUTION', message: '条件を満たす解が見つかりませんでした' }
-  const selection = model.entries.map((entry, index) => ({ ...entry, count: Math.round(solved.result.vars[`menu_${index}`] || 0) })).filter(entry => entry.count > 0)
-  return { status: 'Optimal', total_price: Math.round(solved.result.z), selection }
+  switch (status) {
+    case glpk.GLP_OPT:
+    case glpk.GLP_FEAS: {
+      const selection = model.entries.map((entry, index) => ({ ...entry, count: Math.round(solved.result.vars[`menu_${index}`] || 0) })).filter(entry => entry.count > 0)
+      // GLP_FEAS は条件を満たす組み合わせだが、時間内に最安であることを証明できていない。
+      return status === glpk.GLP_OPT
+        ? { status: 'Optimal', total_price: Math.round(solved.result.z), selection }
+        : { status: 'Feasible', total_price: Math.round(solved.result.z), selection, message: '計算時間内に最安であることを確認できませんでした' }
+    }
+    case glpk.GLP_NOFEAS:
+    case glpk.GLP_INFEAS:
+      return failure('NO_SOLUTION', '条件を満たす組み合わせがありません')
+    case glpk.GLP_UNBND:
+      return failure('UNBOUNDED', '価格が際限なく下がる組み合わせがあります。カタログの価格を確認してください')
+    case glpk.GLP_UNDEF:
+      // 時間切れで解が1つも見つからない場合と、非有界などで計算が完了しない場合がある。
+      return elapsed >= timeLimit * 0.9
+        ? failure('TIME_LIMIT', '計算時間の上限に達しました')
+        : failure('UNDEFINED', '計算を完了できませんでした。カタログの価格や購入条件を確認してください')
+    default:
+      return failure('ERROR', '計算中にエラーが発生しました')
+  }
 }

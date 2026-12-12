@@ -2,15 +2,19 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import OptimizerWorker from '../workers/optimizer.worker?worker'
 import { MAX_TARGET_QUANTITY, validateTarget } from '../domain/catalog'
 import Icon from './Icon'
-import { categories, menuItems, SHOW_MENU_PHOTOS, yen } from './menuItems'
+import { categories, menuItems, priceOrder, SHOW_MENU_PHOTOS, yen } from './menuItems'
 import Photo from './Photo'
 import Result from './Result'
 import './optimizer.css'
+
+// solver自体は10秒で打ち切るが、カタログ展開を含めて応答がない場合はWorkerごと止める。
+const WORKER_TIMEOUT_MS = 60000
 
 const searchable = text => text.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 96))
 
 export default function Optimizer({ catalog, active }) {
   const workerRef = useRef(null)
+  const watchdogRef = useRef(null)
   const [counts, setCounts] = useState({})
   const [category, setCategory] = useState('すべて')
   const [query, setQuery] = useState('')
@@ -25,8 +29,10 @@ export default function Optimizer({ catalog, active }) {
     && searchable(item.name).includes(search))
   const order = products.filter(item => counts[item.name] > 0)
   const total = order.reduce((sum, item) => sum + counts[item.name], 0)
-  const subtotal = order.every(item => item.price != null)
-    ? order.reduce((sum, item) => sum + item.price * counts[item.name], 0) : null
+  // キャンペーンの個数制限を考慮した単品合計と、通常価格だけの合計を分けて表示する。
+  const pricing = useMemo(() => priceOrder(order, counts), [order, counts])
+  const regular = useMemo(() => priceOrder(order, counts, false).total, [order, counts])
+  const subtotal = pricing.total
 
   useEffect(() => {
     setCounts(prev => Object.fromEntries(products.filter(item => prev[item.name] > 0).map(item => [item.name, prev[item.name]])))
@@ -38,7 +44,11 @@ export default function Optimizer({ catalog, active }) {
     setLoading(false)
     setError('')
     setResult(null)
-    return () => workerRef.current?.terminate()
+    // 注文やカタログが変わったら、計算中のWorkerと打ち切り用のタイマーを両方止める。
+    return () => {
+      clearTimeout(watchdogRef.current)
+      workerRef.current?.terminate()
+    }
   }, [catalog, counts, exact, active])
 
   function change(name, count) {
@@ -55,15 +65,26 @@ export default function Optimizer({ catalog, active }) {
       const worker = new OptimizerWorker()
       workerRef.current = worker
       setLoading(true)
-      worker.onmessage = event => {
+      clearTimeout(watchdogRef.current)
+      const watchdog = setTimeout(() => {
+        if (workerRef.current !== worker) return
         worker.terminate()
         setLoading(false)
+        setResult({ status: 'TIME_LIMIT', message: '計算に時間がかかりすぎたため中断しました' })
+      }, WORKER_TIMEOUT_MS)
+      watchdogRef.current = watchdog
+      const finish = () => {
+        clearTimeout(watchdog)
+        worker.terminate()
+        setLoading(false)
+      }
+      worker.onmessage = event => {
+        finish()
         if (event.data.type === 'error') setError(event.data.message)
         else setResult(event.data.result)
       }
       worker.onerror = event => {
-        worker.terminate()
-        setLoading(false)
+        finish()
         setError(event.message || '計算を開始できませんでした')
       }
       worker.postMessage({ catalog, request: { target, exact } })
@@ -73,7 +94,7 @@ export default function Optimizer({ catalog, active }) {
     }
   }
 
-  const cart = <Order {...{ order, counts, change, exact, setExact, subtotal, total, error, loading, solve }}
+  const cart = <Order {...{ order, counts, change, exact, setExact, subtotal, regular, lines: pricing.lines, total, error, loading, solve }}
     clear={() => setCounts({})} close={() => setCartOpen(false)} />
 
   return <div className="optimizer-page">
@@ -115,7 +136,11 @@ function Product({ item, count, change }) {
     <button className="product-main" aria-label={name + 'を追加'} disabled={count >= MAX_TARGET_QUANTITY} onClick={() => change(name, count + 1)}>
       {item.image && <span className="photo"><Photo item={item} /></span>}
       <span className="product-name">{name}{item.grams && <small>（{item.grams}g）</small>}</span>
-      <span className="product-price">{price != null ? yen(price) : <small>単品価格未設定</small>}</span>
+      <span className="product-price">
+        {price != null ? yen(price) : !item.setOnly && <small>単品価格未設定</small>}
+        {item.limitNote && <small className="product-note">（{item.limitNote}）</small>}
+        {item.setOnly && <small className="product-note set-only">セット限定</small>}
+      </span>
       {!count && <span className="add"><Icon name="plus" size={22} /></span>}
     </button>
     {count > 0 && <Stepper name={name} count={count} change={change} />}
@@ -161,7 +186,7 @@ function EmptyBag() {
   </svg>
 }
 
-function Order({ order, counts, change, exact, setExact, subtotal, total, loading, error, solve, clear, close }) {
+function Order({ order, counts, change, exact, setExact, subtotal, regular, lines, total, loading, error, solve, clear, close }) {
   return <>
     <div className="cart-heading">
       <h2><Icon name="bag" size={24} />注文内容</h2>
@@ -176,7 +201,7 @@ function Order({ order, counts, change, exact, setExact, subtotal, total, loadin
           <div className="line-name"><strong>{item.name}</strong><button className="icon-button" aria-label={item.name + 'を削除'} onClick={() => change(item.name, 0)}><Icon name="close" size={16} /></button></div>
           <div className="line-controls">
             <Stepper name={item.name} count={counts[item.name]} change={change} editable />
-            <b>{item.price == null ? '—' : yen(item.price * counts[item.name])}</b>
+            <b>{lines.get(item.name) == null ? '—' : yen(lines.get(item.name))}</b>
           </div>
         </div>
       </div>)}
@@ -187,6 +212,8 @@ function Order({ order, counts, change, exact, setExact, subtotal, total, loadin
     </div>}
     <div className="checkout">
       <div className="subtotal">単品合計<strong>{subtotal === null ? '—' : yen(subtotal)}</strong></div>
+      {subtotal !== null && regular !== null && regular !== subtotal &&
+        <p className="hint">キャンペーン価格を反映しています（通常価格の合計 {yen(regular)}）。</p>}
       {order.some(item => item.grams) && <p className="hint">ポテトは合計量で計算するため、結果のサイズや個数が変わることがあります。</p>}
       <label className="match">
         <span>完全一致<span>（余りなし）</span></span>

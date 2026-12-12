@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { deletePreset, periodOf, resetCatalog, savePreset } from '../catalogStore'
-import { expandCatalog, isPathDisabled, pathKey, POTATO_VECTOR_NAME, validateCatalog } from '../domain/catalog'
+import { countCatalogVariants, formatProblems, inspectCatalog, isPathDisabled, pathKey, POTATO_VECTOR_NAME } from '../domain/catalog'
 import { setEnabled } from '../domain/admin'
 import Icon from './Icon'
 
@@ -20,7 +20,7 @@ export default function AdminSettings({ catalog, presets, active, onPresetsChang
 
   function store() {
     run(() => {
-      const existing = presets.find(preset => preset.name === name.trim())
+      const existing = presets.find(preset => preset.name === name.trim() && !preset.broken)
       if (existing?.builtIn || existing?.local) throw new Error('標準プリセットと別の名前を入力してください。')
       if (existing && !window.confirm(`「${existing.name}」を上書きしますか？`)) return ''
       const saved = savePreset(name, catalog, existing?.id)
@@ -36,7 +36,8 @@ export default function AdminSettings({ catalog, presets, active, onPresetsChang
   }
 
   function remove(preset) {
-    if (!window.confirm(`「${preset.name}」を削除しますか？`)) return
+    const note = preset.broken ? '\n削除する前に「書き出す」でデータを保存しておくと、後から修正できます。' : ''
+    if (!window.confirm(`「${preset.name}」を削除しますか？${note}`)) return
     run(() => {
       deletePreset(preset.id)
       onPresetsChanged()
@@ -48,26 +49,51 @@ export default function AdminSettings({ catalog, presets, active, onPresetsChang
     const selected = event.target.files[0]
     event.target.value = ''
     if (!selected) return
+    let parsed
     try {
-      const imported = validateCatalog(JSON.parse(await selected.text()))
-      const slot = { lunch: 'ランチ（編集版）', dinner: 'ディナー（編集版）' }[periodOf(imported)] || '端末のメニュー'
-      if (window.confirm(`「${selected.name}」で「${slot}」を置き換えますか？`)) {
-        commit(() => imported, 'JSONを読み込みました')
-      }
+      parsed = JSON.parse(await selected.text())
     } catch (exception) {
-      setMessage('読み込めませんでした。' + exception.message)
+      setMessage('JSONとして読み込めませんでした。' + exception.message)
+      return
+    }
+    // 異常データは読み込まず、入力ミスの可能性がある内容は確認してから読み込む。
+    // inspectCatalog は不正な形式でも例外を投げずに errors で返す。
+    const { catalog: imported, errors, warnings } = inspectCatalog(parsed)
+    if (errors.length) {
+      setMessage(`読み込めませんでした。次の問題を修正してください。\n${formatProblems(errors)}`)
+      return
+    }
+    const slot = { lunch: 'ランチ（編集版）', dinner: 'ディナー（編集版）' }[periodOf(imported)] || '端末のメニュー'
+    const notes = warnings.length ? `\n\n次の点を確認してください。\n${formatProblems(warnings)}` : ''
+    if (window.confirm(`「${selected.name}」で「${slot}」を置き換えますか？${notes}`)) {
+      commit(() => imported, 'JSONを読み込みました', { overwrite: true, confirmed: true })
     }
   }
 
-  function exportFile() {
+  function download(data, filename) {
     const link = document.createElement('a')
-    const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' })
+    const blob = new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type: 'application/json' })
     link.href = URL.createObjectURL(blob)
-    const period = periodOf(catalog)
-    link.download = period ? `menu_catalog_${period}.json` : 'menu_catalog.json'
+    link.download = filename
     link.click()
     URL.revokeObjectURL(link.href)
   }
+
+  function exportFile() {
+    const period = periodOf(catalog)
+    download(catalog, period ? `menu_catalog_${period}.json` : 'menu_catalog.json')
+  }
+
+  function checkCatalog() {
+    const { errors, warnings } = inspectCatalog(catalog)
+    const count = `計算できる組み合わせは${countCatalogVariants(catalog).toLocaleString()}件です。`
+    if (errors.length) return `${count}\n次の問題があります。\n${formatProblems(errors)}`
+    if (warnings.length) return `${count}\n次の点を確認してください。\n${formatProblems(warnings)}`
+    return `${count}\n問題は見つかりませんでした。`
+  }
+
+  const usable = presets.filter(preset => !preset.broken)
+  const broken = presets.filter(preset => preset.broken)
 
   return <div className="form-content settings-content">
     <div className="settings-tabs">
@@ -80,11 +106,19 @@ export default function AdminSettings({ catalog, presets, active, onPresetsChang
         <input aria-label="プリセット名" value={name} onChange={event => setName(event.target.value)} placeholder="プリセット名" />
         <button className="secondary" disabled={!name.trim()}>保存</button>
       </form>
-      {presets.map(preset => <div key={preset.id} className="setting-row">
+      {usable.map(preset => <div key={preset.id} className="setting-row">
         <strong>{preset.name}</strong>
         <button className="secondary" onClick={() => load(preset.id)}>読み込む</button>
         {!preset.builtIn && !preset.local && <button className="icon-button" aria-label={preset.name + 'を削除'} onClick={() => remove(preset)}><Icon name="trash" size={17} /></button>}
       </div>)}
+      {broken.length > 0 && <>
+        <p className="form-warning">読み込めないプリセットがあります。データは削除せずに残しています。書き出して修正するか、不要なら削除してください。</p>
+        {broken.map(preset => <div key={preset.id} className="setting-row broken-preset">
+          <strong>{preset.name}<small>{preset.error}</small></strong>
+          <button className="secondary" onClick={() => download(preset.raw, `broken_${preset.id}.json`)}>書き出す</button>
+          <button className="icon-button" aria-label={preset.name + 'を削除'} onClick={() => remove(preset)}><Icon name="trash" size={17} /></button>
+        </div>)}
+      </>}
     </>}
     {section === '販売グループ' && <SalesGroups catalog={catalog} commit={commit} />}
     {section === 'データ管理' && <>
@@ -94,8 +128,8 @@ export default function AdminSettings({ catalog, presets, active, onPresetsChang
         <button className="secondary" onClick={() => file.current.click()}>JSONを読み込む</button>
         <input ref={file} type="file" accept=".json,application/json" hidden onChange={importFile} />
       </div>
-      <button className="secondary" onClick={() => run(() => `計算できる組み合わせは${expandCatalog(catalog).length.toLocaleString()}件です`)}>
-        組み合わせ数を確認
+      <button className="secondary" onClick={() => run(checkCatalog)}>
+        データを点検（組み合わせ数を確認）
       </button>
       {active.local && <button className="danger" onClick={() => {
         if (window.confirm(`「${active.name}」を削除して公開版に戻しますか？保存したプリセットは残ります。`)) {
@@ -103,7 +137,7 @@ export default function AdminSettings({ catalog, presets, active, onPresetsChang
         }
       }}>公開版を読み込む</button>}
     </>}
-    {message && <p role="status">{message}</p>}
+    {message && <p role="status" style={{ whiteSpace: 'pre-line' }}>{message}</p>}
     {error && <p role="alert" className="form-error">{error}</p>}
   </div>
 }

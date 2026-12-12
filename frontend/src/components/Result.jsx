@@ -14,11 +14,11 @@ function totalsFor(selection) {
   return totals
 }
 
-function PriceSummary({ price, subtotal }) {
+function PriceSummary({ price, subtotal, optimal }) {
   const savings = subtotal == null ? null : subtotal - price
   return <div className="result-total">
     <div>
-      <span>最安の合計金額</span>
+      <span>{optimal ? '最安の合計金額' : '見つかった組み合わせの合計金額'}</span>
       <strong>{yen(price)}</strong>
     </div>
     {savings == null ? <small>単品価格が未設定の商品があります</small>
@@ -125,18 +125,39 @@ function CopyOrder({ result }) {
   </>
 }
 
+const FAILURE_TITLES = {
+  TIME_LIMIT: '計算時間の上限に達しました',
+  NO_SOLUTION: '条件に合う組み合わせが見つかりませんでした',
+  UNBOUNDED: 'カタログの価格設定に問題があります',
+  UNDEFINED: '計算を完了できませんでした',
+  ERROR: '計算中にエラーが発生しました',
+}
+
+function failureHint(status, exact) {
+  if (status === 'NO_SOLUTION') {
+    return exact ? '「完全一致」をオフにするか、商品の数量を変更してお試しください。' : '商品の数量や販売状態を確認して、もう一度お試しください。'
+  }
+  if (status === 'TIME_LIMIT') return '商品の数量を減らすか、時間をおいてもう一度お試しください。'
+  return '管理画面でカタログの価格や購入条件を確認してください。'
+}
+
 export default function Result({ result, subtotal, products, counts, exact, close }) {
   const [compare, setCompare] = useState(false)
   const optimal = result.status === 'Optimal'
+  // Feasible は条件を満たす組み合わせだが、最安であることは保証されていない。
+  const solved = optimal || result.status === 'Feasible'
   const byName = new Map(products.map(item => [item.name, item]))
-  const menuCount = optimal ? result.selection.reduce((sum, entry) => sum + entry.count, 0) : 0
+  const menuCount = solved ? result.selection.reduce((sum, entry) => sum + entry.count, 0) : 0
   return <>
     <header className="result-heading">
       <h2 className="page-title">計算結果</h2>
       <button className="icon-button" aria-label="閉じる" onClick={close}><Icon name="close" size={22} /></button>
     </header>
-    {optimal ? <>
-      <PriceSummary price={result.total_price} subtotal={subtotal} />
+    {solved ? <>
+      {!optimal && <p className="result-warning" role="alert">
+        計算時間内に最安であることを確認できませんでした。条件を満たす組み合わせのうち、見つかったものを表示しています。
+      </p>}
+      <PriceSummary price={result.total_price} subtotal={subtotal} optimal={optimal} />
       <div className="result-tabs" role="group" aria-label="結果の表示">
         <button aria-pressed={!compare} onClick={() => setCompare(false)}>注文するメニュー<span>{menuCount}点</span></button>
         <button aria-pressed={compare} onClick={() => setCompare(true)}>選んだ商品と比較</button>
@@ -146,12 +167,13 @@ export default function Result({ result, subtotal, products, counts, exact, clos
           : result.selection.map((entry, index) => <OrderLine key={index} entry={entry} byName={byName} />)}
       </section>
     </> : <section className="result-failure" role="alert">
-      <h3>{result.status === 'TIME_LIMIT' ? '計算時間の上限に達しました' : '条件に合う組み合わせが見つかりませんでした'}</h3>
-      <p>{exact ? '「完全一致」をオフにするか、商品の数量を変更してお試しください。' : '商品の数量や販売状態を確認して、もう一度お試しください。'}</p>
+      <h3>{FAILURE_TITLES[result.status] || FAILURE_TITLES.ERROR}</h3>
+      {result.message && result.message !== FAILURE_TITLES[result.status] && <p>{result.message}</p>}
+      <p>{failureHint(result.status, exact)}</p>
     </section>}
     <footer className="result-actions">
       <button className="secondary" onClick={close}>注文内容に戻る</button>
-      {optimal && <CopyOrder result={result} />}
+      {solved && <CopyOrder result={result} />}
     </footer>
   </>
 }
